@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Builder and verifier for the Mini461 tokenizer benchmark corpus.
+the Mini461 tokenizer benchmark corpus.
 
 Generates:
   - train.json (~180 lines of Mini461 code)
   - test.json  (~64 lines of Mini461 code with ground-truth tokens and [start, end] spans)
 
-Every sample is automatically aligned so that `code[start:end] == token` for all
-tokens, with zero manual index counting. Also runs leakage and OOV checks.
+Every sample is automatically aligned so that 'code[start:end] == token' for all
+tokens with zero manual index counting. Also checks for leakage and OOV.
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ from typing import Dict, List, Tuple
 
 def compute_and_verify_spans(code: str, tokens: List[str]) -> List[List[int]]:
     """
-    Locate each expected token left-to-right in `code`, skipping only whitespace,
+    Locate each expected token left-to-right in 'code', skipping only whitespace,
     and verify that the resulting [start, end] spans reconstruct all non-whitespace
-    characters of `code` in exact order.
+    characters of 'code' in exact order.
     """
     spans: List[List[int]] = []
     cursor = 0
